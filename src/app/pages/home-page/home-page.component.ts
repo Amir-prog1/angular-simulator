@@ -55,8 +55,8 @@ export class HomePageComponent implements OnInit, OnDestroy {
   private messageService: MessageService = inject(MessageService);
   private localStorageService: LocalStorageService = inject(LocalStorageService);
 
-  faPlay = faPlay;
-  faStar = faStar;
+  faPlay: IconDefinition = faPlay;
+  faStar: IconDefinition = faStar;
 
   programs: Program[] = [
     {

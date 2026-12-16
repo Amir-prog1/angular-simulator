@@ -3,6 +3,7 @@ import { AsyncPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
@@ -53,8 +54,8 @@ export class HeaderComponent {
     { label: 'Lara', value: 'Lara' },
   ];
 
-  faSun = faSun;
-  faMoon = faMoon;
+  faSun: IconDefinition = faSun;
+  faMoon: IconDefinition = faMoon;
 
   onColorModeChange(isDark: boolean): void {
     this.themeService.setColorMode(isDark ? 'dark' : 'light');

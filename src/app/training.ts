@@ -16,7 +16,7 @@ newStatus = 'loading';
 
 let textFormat: 'uppercase' | 'lowercase' | 'capitalize';
 
-textFormat = "lowercase";
+textFormat = 'lowercase';
 
 // Задание №6
 
@@ -38,9 +38,9 @@ interface IPerson extends IUser {
 
 function formatText(
   text: string,
-  format: 'uppercase' | 'lowercase' | 'capitalize'
+  format: 'uppercase' | 'lowercase' | 'capitalize',
 ): string {
-  switch(format) {
+  switch (format) {
     case 'uppercase':
       return text.toUpperCase();
 
@@ -49,7 +49,7 @@ function formatText(
 
     case 'capitalize':
       return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-  
+
     default:
       return text;
   }
@@ -58,32 +58,34 @@ function formatText(
 // Задание №9
 
 function removeSymbol(text: string, symbol: string): string {
-  return text.replaceAll(symbol, "");
+  return text.replaceAll(symbol, '');
 }
 
-console.log(removeSymbol("class!", "!"));
+console.log(removeSymbol('class!', '!'));
 
 // Задание №10
 
 const users: IUser[] = [
   {
     id: 1,
-    name: "Алексей",
-    surname: "Петров"
+    name: 'Алексей',
+    surname: 'Петров',
   },
   {
     id: 2,
-    name: "Игорь",
-    surname: "Смирнов"
+    name: 'Игорь',
+    surname: 'Смирнов',
   },
   {
     id: 3,
-    name: "Олег",
-    surname: "Дятлов",
-    email: "oleg.7@example.com"
-  }
+    name: 'Олег',
+    surname: 'Дятлов',
+    email: 'oleg.7@example.com',
+  },
 ];
 
-const filteredUsers = users.filter(user => user.id >= 2);
+const filteredUsers: IUser[] = users.filter(
+  (user: IUser): boolean => user.id >= 2,
+);
 
 console.log(filteredUsers);

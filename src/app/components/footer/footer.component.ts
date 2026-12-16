@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
   faTelegram,
   faVk,
@@ -16,9 +17,9 @@ import {
 })
 export class FooterComponent {
 
-  faTelegram = faTelegram;
-  faVk = faVk;
-  faPinterest = faPinterest;
-  faSkype = faSkype;
+  faTelegram: IconDefinition = faTelegram;
+  faVk: IconDefinition = faVk;
+  faPinterest: IconDefinition = faPinterest;
+  faSkype: IconDefinition = faSkype;
 
 }
