@@ -347,12 +347,12 @@ h1 {
     cursor: pointer;
     transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
 
-    svg {
-      width: 22px;
-      height: 22px;
-      display: block;
-      position: static;
-      transform: none;
+    fa-icon {
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1A3E3E;
     }
 
     &:hover {
@@ -489,9 +489,20 @@ h1 {
       background: #E5EEEB;
     }
 
-    .programs__icon img {
-      width: 36px;
-      height: 36px;
+    .programs__icon fa-icon {
+      font-size: 30px;
+    }
+
+    .programs__feature:nth-child(1) .programs__icon fa-icon {
+      color: #45766A;
+    }
+
+    .programs__feature:nth-child(2) .programs__icon fa-icon {
+      color: #6276AA;
+    }
+
+    .programs__feature:nth-child(3) .programs__icon fa-icon {
+      color: #F2BE22;
     }
 
     .programs__feature-content {
@@ -609,7 +620,7 @@ h1 {
   background: #D9D9D9;
   overflow: hidden;
 
-  img {
+  >img {
     width: 100%;
     height: 500px;
     display: block;
@@ -631,10 +642,9 @@ h1 {
     border-radius: 4px 0 0 4px;
     gap: 4px;
 
-    img {
-      width: 17.11px;
-      height: 16.36px;
-      object-fit: contain;
+    fa-icon {
+      font-size: 16px;
+      color: #F2BE22;
     }
   }
 

@@ -59,7 +59,7 @@
     <div class="images-container">
       <img id="first-section_rock" class="first-section_img" src="/images/pictures/rock.jpg" alt="Скала">
       <div class="play-button">
-        <img src="/images/icon/play-icon.svg" alt="Воспроизвести">
+        <fa-icon [icon]="faPlay" aria-label="Воспроизвести"></fa-icon>
       </div>
       <img id="first-section_house" class="first-section_img" src="/images/pictures/little-house.jpg" alt="Домик">
     </div>
@@ -82,7 +82,7 @@
       @for (program of programs; track program.title) {
         <div class="programs__feature">
           <div class="programs__icon">
-            <img [src]="'/images/icon/' + program.image + '.svg'" [alt]="program.title">
+            <fa-icon [icon]="program.icon" [attr.aria-label]="program.title"></fa-icon>
           </div>
           <div class="programs__feature-content">
             <h3 class="programs__feature-title">{{ program.title }}</h3>
@@ -110,7 +110,7 @@
       <div class="popular-card">
         <img [src]="'/images/pictures/' + card.image + '.jpg'" [alt]="card.alt">
         <div class="popular-rating">
-          <img src="/images/icon/star-icon.svg" alt="Рейтинг">
+          <fa-icon [icon]="faStar" aria-label="Рейтинг"></fa-icon>
           {{ card.rating }}
         </div>
         <div class="popular-info">

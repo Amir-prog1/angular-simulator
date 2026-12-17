@@ -19,5 +19,31 @@
         </a>
       }
     </nav>
+    <div class="header__settings">
+      @if (themeService.colorMode$ | async; as colorMode) {
+        <div class="header__mode-control">
+          <fa-icon
+            class="header__mode-icon"
+            [icon]="colorMode === 'dark' ? faMoon : faSun"
+          />
+          <p-toggleswitch
+            inputId="header-color-mode-switch"
+            [ngModel]="colorMode === 'dark'"
+            (ngModelChange)="onColorModeChange($event)"
+          />
+        </div>
+      }
+      <div class="header__theme-control">
+        <p-selectbutton
+          inputId="header-theme-select"
+          [options]="themeOptions"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="themeService.theme$ | async"
+          (ngModelChange)="onThemeChange($event)"
+          aria-label="Выбор темы"
+        />
+      </div>
+    </div>
   </div>
 </header>

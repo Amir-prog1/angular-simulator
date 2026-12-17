@@ -1,6 +1,15 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import {
+  faPlay,
+  faStar,
+  faShieldHalved,
+  faWallet,
+  faPeopleGroup,
+} from '@fortawesome/free-solid-svg-icons';
 import { MessageService } from '../../services/message.service';
 import { Color } from '../../../enums/Color';
 import { Collection } from '../../../collection';
@@ -9,7 +18,7 @@ import { LocalStorageService } from '../../services/local-storage.service';
 interface Program {
   title: string;
   description: string;
-  image: string;
+  icon: IconDefinition;
 }
 
 interface PopularCard {
@@ -33,7 +42,11 @@ interface BlogCard {
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    FontAwesomeModule,
+  ],
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',
 })
@@ -42,21 +55,24 @@ export class HomePageComponent implements OnInit, OnDestroy {
   private messageService: MessageService = inject(MessageService);
   private localStorageService: LocalStorageService = inject(LocalStorageService);
 
+  faPlay: IconDefinition = faPlay;
+  faStar: IconDefinition = faStar;
+
   programs: Program[] = [
     {
       title: 'Опытный гид',
       description: 'Для современного мира базовый вектор развития предполагает \nнезависимые способы реализации соответствующих условий активизации.',
-      image: 'people-icon',
+      icon: faPeopleGroup,
     },
     {
       title: 'Безопасный поход',
       description: 'Для современного мира базовый вектор развития предполагает \nнезависимые способы реализации соответствующих условий активизации.',
-      image: 'safety-icon',
+      icon: faShieldHalved,
     },
     {
       title: 'Лояльные цены',
       description: 'Для современного мира базовый вектор развития предполагает \nнезависимые способы реализации соответствующих условий активизации.',
-      image: 'loyalty-icon',
+      icon: faWallet,
     },
   ];
 

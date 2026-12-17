@@ -1,22 +1,25 @@
 <div class="messages-container">
   @for (message of messageService.messages$ | async; track message.id) {
     <div class="message" [ngClass]="message.type">
-      <img
+      <fa-icon
         class="message__icon"
-        src="/images/icon/letter-icon.svg"
-        alt="Письмо"
-      >
+        [icon]="faEnvelope"
+        aria-label="Письмо"
+      ></fa-icon>
+
       <div class="message__content">
         <h3>{{ message.type | titlecase }}</h3>
         <p>{{ message.text }}</p>
       </div>
+
       <button
         [id]="'close-message-' + message.id"
         class="message__close"
         type="button"
+        aria-label="Закрыть"
         (click)="messageService.closeMessage(message.id)"
       >
-        <img src="/images/icon/close-icon.svg" alt="Закрыть">
+        <fa-icon [icon]="faXmark"></fa-icon>
       </button>
     </div>
   }
