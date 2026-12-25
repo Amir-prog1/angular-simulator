@@ -7,6 +7,7 @@ import { UserService } from '../../services/user.service';
 import { UserCardComponent } from '../../components/user-card/user-card.component';
 import { UserCreateComponent } from '../../components/user-create/user-create.component';
 import { UsersFilterComponent } from '../../components/users-filter/users-filter.component';
+import { PluralPipe } from '../../shared/pipes/plural.pipe';
 
 @Component({
   selector: 'app-users-page',
@@ -16,6 +17,7 @@ import { UsersFilterComponent } from '../../components/users-filter/users-filter
     UserCardComponent,
     UserCreateComponent,
     UsersFilterComponent,
+    PluralPipe,
   ],
   templateUrl: './users-page.component.html',
   styleUrl: './users-page.component.scss',
