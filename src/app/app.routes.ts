@@ -1,19 +1,19 @@
 import { Routes } from '@angular/router';
-import { HomePageComponent } from './pages/home-page/home-page.component';
-import { UsersPageComponent } from './pages/users-page/users-page.component';
-import { NotFoundPageComponent } from './pages/not-found-page/not-found-page.component';
 
 export const routes: Routes = [
   {
     path: '',
-    component: HomePageComponent,
+    loadComponent: () => import('./pages/home-page/home-page.component')
+      .then((m) => m.HomePageComponent),
   },
   {
     path: 'users',
-    component: UsersPageComponent,
+    loadComponent: () => import('./pages/users-page/users-page.component')
+      .then((m) => m.UsersPageComponent),
   },
   {
     path: '**',
-    component: NotFoundPageComponent,
+    loadComponent: () => import('./pages/not-found-page/not-found-page.component')
+      .then((m) => m.NotFoundPageComponent),
   },
 ];
