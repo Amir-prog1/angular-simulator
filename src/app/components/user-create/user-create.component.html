@@ -11,6 +11,12 @@
       type="text"
       formControlName="name"
       placeholder="Введите имя"
+      appGradient
+      [GradientConfiguration]="{
+        delay: 1000,
+        colors: ['#2196F3', '#9C27B0', '#E91E63'],
+        thickness: 2
+      }"
     />
     @if (userForm.controls.name.touched && userForm.controls.name.invalid) {
       @if (userForm.controls.name.hasError('required')) {
@@ -240,6 +246,7 @@
     id="create-user-submit-button"
     type="submit"
     class="user-create__submit"
+    appBold
   >
     Добавить пользователя
   </button>

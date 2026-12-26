@@ -8,6 +8,9 @@
   />
   @if (isUsersLoaded) {
     @if (filteredUsers$ | async; as users) {
+      <p class="users-page__count">
+        {{ users.length | plural:'пользователь':'пользователя':'пользователей' }}
+      </p>
       <div class="users-list">
         @for (user of users; track user.id) {
           <app-user-card
@@ -15,7 +18,9 @@
             (deleteUser)="onDeleteUser($event)"
           />
         } @empty {
-          <p class="users-page__empty">Нет пользователей для отображения</p>
+          <p class="users-page__empty">
+            Нет пользователей для отображения
+          </p>
         }
       </div>
     }

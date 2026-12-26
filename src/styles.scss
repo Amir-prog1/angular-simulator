@@ -43,3 +43,77 @@ body {
 body.loader-active {
   overflow: hidden;
 }
+
+.app-gradient-active {
+  position: relative;
+  isolation: isolate;
+}
+
+.app-gradient-active::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--gradient-thickness, 3px));
+  border-radius: inherit;
+  padding: var(--gradient-thickness, 3px);
+  background: linear-gradient(
+    90deg,
+    var(--gradient-colors, #ff0000, #00ff00, #0000ff)
+  );
+  background-size: 300% 300%;
+  animation: gradient-border-animation 3s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+@keyframes gradient-border-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+input.app-gradient-active {
+  border: var(--gradient-thickness, 2px) solid transparent;
+  background-image:
+    linear-gradient(var(--app-background), var(--app-background)),
+    linear-gradient(
+      90deg,
+      var(--gradient-colors, #ff0000, #00ff00, #0000ff)
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: auto, 300% 300%;
+  animation: gradient-input-border-animation 3s linear infinite;
+}
+
+@keyframes gradient-input-border-animation {
+  0% {
+    background-position: 0 0, 0% 50%;
+  }
+
+  50% {
+    background-position: 0 0, 100% 50%;
+  }
+
+  100% {
+    background-position: 0 0, 0% 50%;
+  }
+}

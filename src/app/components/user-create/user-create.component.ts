@@ -1,6 +1,8 @@
 import { Component, EventEmitter, Output, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { User } from '../../models/user';
+import { BoldDirective } from '../../shared/directives/bold.directive';
+import { GradientDirective } from '../../shared/directives/gradient.directive';
 
 type UserCreateFormValue = Omit<User, 'id'>;
 
@@ -13,7 +15,7 @@ type FormControls<T> = {
 @Component({
   selector: 'app-user-create',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, BoldDirective, GradientDirective],
   templateUrl: './user-create.component.html',
   styleUrl: './user-create.component.scss',
 })
