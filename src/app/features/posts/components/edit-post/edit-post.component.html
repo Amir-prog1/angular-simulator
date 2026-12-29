@@ -1,0 +1,46 @@
+<form [formGroup]="editPostForm" (ngSubmit)="saveChanges()">
+
+  <div class="form-field">
+    <label for="edit-post-title">Title</label>
+    <input
+      id="edit-post-title"
+      type="text"
+      formControlName="title"
+    />
+
+    @if (editPostForm.get('title')?.invalid && editPostForm.get('title')?.touched) {
+      <small class="error-message">Title is required</small>
+    }
+  </div>
+
+  <div class="form-field">
+    <label for="edit-post-tags">Tags</label>
+    <input
+      id="edit-post-tags"
+      type="text"
+      formControlName="tags"
+    />
+
+    @if (editPostForm.get('tags')?.invalid && editPostForm.get('tags')?.touched) {
+      <small class="error-message">Tags are required</small>
+    }
+  </div>
+
+  <div class="form-field">
+    <label for="edit-post-views">Views</label>
+    <input
+      id="edit-post-views"
+      type="number"
+      formControlName="views"
+    />
+
+    @if (editPostForm.get('views')?.invalid && editPostForm.get('views')?.touched) {
+      <small class="error-message">Views must be 0 or greater</small>
+    }
+  </div>
+
+  <div class="form-actions">
+    <button type="submit">Save</button>
+  </div>
+
+</form>

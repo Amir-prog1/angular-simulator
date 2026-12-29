@@ -1,0 +1,52 @@
+<div class="posts-page">
+  <h2>Posts</h2>
+  <button
+    id="create-post-button"
+    type="button"
+    (click)="goToCreatePost()"
+  >
+    Create Post
+  </button>
+  <p-contextmenu
+    #contextMenu
+    [model]="contextMenuItems"
+    (onHide)="selectedPost = null"
+  />
+  <p-table
+    [value]="posts"
+    [rows]="limit"
+    [totalRecords]="total"
+    [lazy]="true"
+    [paginator]="true"
+    [rowsPerPageOptions]="[10, 20, 50]"
+    [loading]="loading"
+    (onLazyLoad)="onPageChange($event)"
+    [contextMenu]="contextMenu"
+    [(contextMenuSelection)]="selectedPost"
+  >
+    <ng-template #header>
+      <tr>
+        <th>Title</th>
+        <th>Tags</th>
+        <th>Views</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-post>
+      <tr
+        [pContextMenuRow]="post"
+        (dblclick)="onRowDoubleClick(post)"
+      >
+        <td>{{ post.title }}</td>
+        <td>{{ post.tags.join(', ') }}</td>
+        <td>{{ post.views }}</td>
+      </tr>
+    </ng-template>
+    <ng-template #loadingbody>
+      <tr>
+        <td><p-skeleton /></td>
+        <td><p-skeleton /></td>
+        <td><p-skeleton /></td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
