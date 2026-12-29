@@ -1,5 +1,13 @@
 import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, catchError, finalize, Observable, of, tap } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
+import {
+  BehaviorSubject,
+  catchError,
+  finalize,
+  Observable,
+  of,
+  tap,
+} from 'rxjs';
 import { User } from '../models/user';
 import { UserApiService } from './user-api.service';
 import { LoaderService } from './loader.service';
@@ -63,8 +71,11 @@ export class UserService {
       tap((users: User[]): void => {
         this.setUsers(users);
       }),
-      catchError((): Observable<User[]> => {
-        this.messageService.showError('Не удалось загрузить пользователей');
+      catchError((error: HttpErrorResponse): Observable<User[]> => {
+        if (error.status < 500 || error.status > 599) {
+          this.messageService.showError('Не удалось загрузить пользователей');
+        }
+
         return of([]);
       }),
       finalize((): void => {
