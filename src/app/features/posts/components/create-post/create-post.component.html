@@ -1,0 +1,69 @@
+<div class="create-post">
+  <h2>Create Post</h2>
+  <form [formGroup]="createPostForm" (ngSubmit)="onSubmit()">
+    <div class="form-field">
+      <label for="post-title">Title</label>
+      <input
+        id="post-title"
+        type="text"
+        formControlName="title"
+      />
+    </div>
+    <div class="form-field">
+      <label for="post-body">Body</label>
+      <textarea
+        id="post-body"
+        formControlName="body"
+        rows="6"
+      ></textarea>
+    </div>
+    <div class="form-field">
+      <label for="post-tags">Tags</label>
+      <input
+        id="post-tags"
+        type="text"
+        formControlName="tags"
+        placeholder="technology, history, science"
+      />
+    </div>
+    <div class="form-field">
+      <label for="post-likes">Likes</label>
+      <input
+        id="post-likes"
+        type="number"
+        min="0"
+        formControlName="likes"
+      />
+    </div>
+    <div class="form-field">
+      <label for="post-dislikes">Dislikes</label>
+      <input
+        id="post-dislikes"
+        type="number"
+        min="0"
+        formControlName="dislikes"
+      />
+    </div>
+    <div class="form-field">
+      <label for="post-views">Views</label>
+      <input
+        id="post-views"
+        type="number"
+        min="0"
+        formControlName="views"
+      />
+    </div>
+    <div class="form-field">
+      <label for="post-user-id">User ID</label>
+      <input
+        id="post-user-id"
+        type="number"
+        min="1"
+        formControlName="userId"
+      />
+    </div>
+    <button type="submit" [disabled]="createPostForm.invalid">
+      Create Post
+    </button>
+  </form>
+</div>
