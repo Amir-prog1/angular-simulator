@@ -14,6 +14,7 @@ import { MessageService } from '../../services/message.service';
 import { Color } from '../../../enums/Color';
 import { Collection } from '../../../collection';
 import { LocalStorageService } from '../../services/local-storage.service';
+import { FooterComponent } from '../../components/footer/footer.component';
 
 interface Program {
   title: string;
@@ -46,6 +47,7 @@ interface BlogCard {
     CommonModule,
     FormsModule,
     FontAwesomeModule,
+    FooterComponent,
   ],
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss',

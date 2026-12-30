@@ -33,17 +33,35 @@
           />
         </div>
       }
-      <div class="header__theme-control">
-        <p-selectbutton
-          inputId="header-theme-select"
-          [options]="themeOptions"
-          optionLabel="label"
-          optionValue="value"
-          [ngModel]="themeService.theme$ | async"
-          (ngModelChange)="onThemeChange($event)"
-          aria-label="Выбор темы"
-        />
+      <div class="header__theme-section">
+        <div class="header__theme-control">
+          <p-selectbutton
+            inputId="header-theme-select"
+            [options]="themeOptions"
+            optionLabel="label"
+            optionValue="value"
+            [ngModel]="themeService.theme$ | async"
+            (ngModelChange)="onThemeChange($event)"
+            aria-label="Выбор темы"
+          />
+        </div>
+        <div class="header__date">
+          {{ currentDate | date:'dd.MM.yyyy' }}
+        </div>
       </div>
+      @if (currentUser$ | async; as user) {
+        <div class="header__user">
+          <span>{{ user.firstName }} {{ user.lastName }}</span>
+          <button
+            id="header-logout-button"
+            class="header__logout"
+            type="button"
+            (click)="logout()"
+          >
+            Выйти
+          </button>
+        </div>
+      }
     </div>
   </div>
 </header>
