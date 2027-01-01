@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './features/auth/guards/auth.guard';
+import { adminGuard } from './features/auth/guards/admin.guard';
 import { postResolver } from './features/posts/post.resolver';
 
 export const routes: Routes = [
@@ -16,25 +17,25 @@ export const routes: Routes = [
   },
   {
     path: 'users',
-    canActivate: [authGuard],
+    canActivate: [authGuard, adminGuard],
     loadComponent: () => import('./pages/users-page/users-page.component')
       .then((m) => m.UsersPageComponent),
   },
   {
     path: 'posts',
-    canActivate: [authGuard],
+    canActivate: [authGuard, adminGuard],
     loadComponent: () => import('./features/posts/components/posts/posts.component')
       .then((m) => m.PostsComponent),
   },
   {
     path: 'posts/create',
-    canActivate: [authGuard],
+    canActivate: [authGuard, adminGuard],
     loadComponent: () => import('./features/posts/components/create-post/create-post.component')
       .then((m) => m.CreatePostComponent),
   },
   {
     path: 'posts/:id',
-    canActivate: [authGuard],
+    canActivate: [authGuard, adminGuard],
     loadComponent: () => import('./features/posts/components/post-details/post-details.component')
       .then((m) => m.PostDetailsComponent),
     resolve: {
