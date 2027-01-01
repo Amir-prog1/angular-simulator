@@ -73,21 +73,31 @@
 }
 
 .header_tasks {
+  position: relative;
+  z-index: 11;
   width: 1180px;
-  margin: 20px auto 0;
+  min-height: 70px;
+  margin: 140px auto 0;
+  padding: 14px 24px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 20px;
+  gap: 24px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(242, 190, 34, 0.5);
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
 }
 
 .header_task {
+  min-height: 40px;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
-  color: #FDFDFD;
-  position: relative;
-  z-index: 11;
+  color: #18121E;
 }
 
 .header_task-title {
@@ -96,50 +106,63 @@
 }
 
 .header_task-value {
-  color: #F2BE22;
+  color: #1A3E3E;
   font-size: 18px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-value {
+  min-width: 35px;
+  text-align: center;
+  font-size: 24px;
 }
 
 .task-toggle-button {
+  min-width: 170px;
   height: 40px;
   padding: 0 18px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.15);
-  color: #FDFDFD;
+  border: 1px solid #F2BE22;
+  border-radius: 6px;
+  background: #F2BE22;
+  color: #18121E;
   font-family: inherit;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: background-color 0.2s, transform 0.2s;
 }
 
 .task-toggle-button:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: #ffd45a;
   transform: translateY(-2px);
 }
 
 .counter-buttons {
   display: flex;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
 }
 
 .counter-button {
-  width: 32px;
-  height: 32px;
-  border: none;
-  border-radius: 4px;
-  background: #F2BE22;
-  color: #18121E;
-  font-size: 20px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #1A3E3E;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #1A3E3E;
+  font-size: 22px;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.2s, opacity 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .counter-button:hover:not(:disabled) {
-  background: #ffd45a;
+  background: #1A3E3E;
+  color: #FFFFFF;
 }
 
 .counter-button:disabled {
@@ -149,7 +172,7 @@
 
 h1 {
   width: 1180px;
-  margin: 430px auto 40px;
+  margin: 330px auto 40px;
   color: #FDFDFD;
   font-size: 50px;
   font-weight: 400;

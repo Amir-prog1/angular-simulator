@@ -1,0 +1,32 @@
+<div class="login-page">
+  <div class="login-card">
+    <h2>Авторизация</h2>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-field">
+        <label for="login-username">Логин</label>
+        <input
+          id="login-username"
+          type="text"
+          formControlName="username"
+          placeholder="Введите логин"
+        />
+      </div>
+      <div class="form-field">
+        <label for="login-password">Пароль</label>
+        <input
+          id="login-password"
+          type="password"
+          formControlName="password"
+          placeholder="Введите пароль"
+        />
+      </div>
+      <button
+        id="login-submit-button"
+        type="submit"
+        [disabled]="loginForm.invalid"
+      >
+        Войти
+      </button>
+    </form>
+  </div>
+</div>

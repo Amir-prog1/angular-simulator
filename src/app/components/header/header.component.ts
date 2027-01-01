@@ -1,12 +1,16 @@
+import { AsyncPipe, DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { AsyncPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
+import { Observable } from 'rxjs';
+
+import { AuthService } from '../../features/auth/services/auth.service';
+import { IAuthUser } from '../../features/auth/models/auth.interface';
 import { ThemeService } from '../../services/theme.service';
 
 interface NavLink {
@@ -27,6 +31,7 @@ interface ThemeOption {
   standalone: true,
   imports: [
     AsyncPipe,
+    DatePipe,
     FormsModule,
     RouterLink,
     RouterLinkActive,
@@ -41,7 +46,13 @@ export class HeaderComponent {
 
   themeService: ThemeService = inject(ThemeService);
 
+  private authService: AuthService = inject(AuthService);
+  private router: Router = inject(Router);
+
+  currentUser$: Observable<IAuthUser | null> = this.authService.currentUser$;
+
   companyName: string = 'РУМТИБЕТ';
+  currentDate: Date = new Date();
 
   navLinks: NavLink[] = [
     { id: 'home-nav-link', title: 'Главная', route: '/' },
@@ -65,6 +76,11 @@ export class HeaderComponent {
     if (theme) {
       this.themeService.setTheme(theme);
     }
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigate(['/login']);
   }
 
 }
