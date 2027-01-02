@@ -1,3 +1,5 @@
+export type TUserRole = 'admin' | 'moderator' | 'user';
+
 export interface IAuth {
   username: string;
   password: string;
@@ -11,6 +13,7 @@ export interface IAuthResponse {
   lastName: string;
   gender: string;
   image: string;
+  role: TUserRole;
   accessToken: string;
   refreshToken: string;
 }
@@ -23,6 +26,7 @@ export interface IAuthUser {
   lastName: string;
   gender: string;
   image: string;
+  role: TUserRole;
 }
 
 export interface IRefreshToken {

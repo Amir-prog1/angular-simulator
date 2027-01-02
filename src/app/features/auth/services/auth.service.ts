@@ -48,6 +48,7 @@ export class AuthService {
           lastName: response.lastName,
           gender: response.gender,
           image: response.image,
+          role: response.role,
         });
       }),
     );
@@ -108,6 +109,10 @@ export class AuthService {
 
   getRefreshToken(): string | null {
     return localStorage.getItem(this.refreshTokenKey);
+  }
+
+  getCurrentUserValue(): IAuthUser | null {
+    return this.currentUserSubject.value;
   }
 
   logout(): void {
